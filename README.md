@@ -416,8 +416,12 @@ Nhóm review 2 nhóm theo 3 tiêu chí (Usability, Aesthetics, User-Friendliness
 | "Một số khu vực trên màn hình nhỏ còn hơi chật"; ưu tiên 1: bố cục trên di động | Thai Tu Fashion (#47) | ⏸ Hoãn | Chưa kịp trước hạn nộp 29/11/2026; việc còn lại (vùng bấm ~44 px, cỡ chữ tối thiểu ≤599 px, kiểm tra 360/390 px) ghi trong `docs/peer-review/received-feedback.md`; #47 giữ mở |
 | "Đối chiếu thêm giữa repo và bản chạy live" | Thai Tu Fashion (#47) | ✅ Đã thực hiện | README ghi rõ Custom Deck chưa có trên bản live (PR #70); bảng đối chiếu wireframe ↔ giao diện thật ở README 2(a), biên bản `docs/meetings/2026-11-06-design-review.md` (PR #72) |
 | Ưu tiên 2: README hướng dẫn test nhanh | Thai Tu Fashion (#47) | ✅ Đã thực hiện | Thêm mục "Test nhanh" ở đầu README |
+| "web đứng im mà không nói gì" khi máy chủ phản hồi chậm (lỗi nặng, #71 góp ý 1) | Nhóm FocusFlow (#71) | ⏸ Hoãn | Gameplay đã có thông báo đang tải và giải thích khi máy chủ chậm từ góp ý #47 (PR #69, `2c25d61`). Chưa làm thêm: thông báo ở trang chủ, giới hạn chờ kèm nút Thử lại, mở khóa nút Exit khi đang chờ; sẽ nghiên cứu và sửa trong tương lai |
+| 8 góp ý còn lại của #71 (góp ý 2–9): bố cục màn điện thoại xoay ngang, ngôi sao đè chữ, nút Exit đè nhãn chủ đề, thanh cuộn trắng, vị trí báo lỗi mất mạng, tóm tắt ở trang kết thúc, nhãn "STEP 1 OF 2" | Nhóm FocusFlow (#71) | ⏸ Hoãn | Chưa kịp sửa và kiểm tra lại trước hạn nộp 29/11/2026; nhóm FocusFlow cũng cho rằng có thể xem đây là hướng cải thiện cho các phiên bản sau. Việc cần làm sau cho từng mục: `docs/peer-review/received-feedback.md` (dòng 8–15) |
 
 Góp ý từ nhóm khác: ngày 26/11/2026 nhóm đã nhờ FocuSpace (trong #164) và Thai Tu Fashion (trong #51) review lại Let's Talk. Nhóm Thai Tu Fashion đã gửi góp ý trong issue [#47](https://github.com/nguyenbaphat59-del/Let-s-Talk-project/issues/47) (khoảng 21:30 ngày 26/11/2026); nội dung nguyên văn, quyết định và PR tương ứng nằm trong nhật ký bên dưới. 
+
+Nhóm FocusFlow cũng gửi góp ý trong issue [#71](https://github.com/nguyenbaphat59-del/Let-s-Talk-project/issues/71) (27/11/2026); nguyên văn và quyết định cho từng góp ý nằm trong nhật ký bên dưới.
 
 Nhật ký đầy đủ và nguyên tắc ra quyết định: [`docs/peer-review/received-feedback.md`](docs/peer-review/received-feedback.md).
 
