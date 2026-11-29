@@ -305,6 +305,9 @@ ERD đầy đủ (kèm kiểu dữ liệu, ràng buộc, RLS): [`docs/03_Databas
   - [ ] Delete
 
   Đây là quyết định thiết kế có chủ đích (PRD, Solution Architecture). Ứng dụng không có tài khoản người dùng, và phiên chơi được lưu ở Local Storage của trình duyệt. Vì vậy runtime chỉ cần **đọc** nội dung. Supabase RLS chỉ cấp quyền SELECT cho role `anon`, còn INSERT/UPDATE/DELETE bị chặn trên cả 5 bảng (`database/validation/security_check.sql`). Nhờ đó khoá dùng ở server không thể sửa nội dung. Việc tạo/sửa/xoá nội dung do nhóm thực hiện qua SQL seed/migration có kiểm soát phiên bản (`database/seeds/`).
+
+**Cập nhật 29/11/2026 — Custom Deck chưa thực hiện:** để có đủ Create/Update/Delete, nhóm đã lên kế hoạch tính năng Custom Deck (người chơi thêm, sửa, xoá câu hỏi hoặc hành động của riêng mình; thiết kế dự kiến: bảng `custom_cards`, API `/api/v1/custom-cards`, định danh người dùng bằng token lưu ở Local Storage). Tính năng này **chưa được triển khai** vì không đủ thời gian trước hạn nộp (29/11/2026); trên bản live và trong mã nguồn hiện chỉ có Read. Các issue theo dõi: #55, #57–#61 (còn mở).
+
 - **Kiến trúc:**
 
 ```text
@@ -326,6 +329,8 @@ Supabase PostgreSQL (5 bảng, RLS)
 | Game Complete | Play Again tải lại catalog của chủ đề vừa chơi để tạo phiên mới | `GET /api/v1/topics/:topicCode/catalog` | M3 |
 
 Dữ liệu thay đổi theo lựa chọn của người dùng (chủ đề, Truth/Challenge/Mystery) và theo các ID đã dùng trong phiên. Phần kiểm thử gồm 41 test Backend (service, repository, HTTP integration) và `npm run db:check` (đối chiếu đúng 880 nội dung trên Supabase thật).
+
+**Chưa dùng Next.js:** dữ liệu động hiện hiển thị qua JavaScript thuần gọi REST API Express; nhóm chưa chuyển phần đọc dữ liệu sang Next.js (Route Handler / Server Component) vì không đủ thời gian.
 
 | Gameplay — Question Zone (mobile) | Gameplay — Hot Seat (desktop) |
 |---|---|
