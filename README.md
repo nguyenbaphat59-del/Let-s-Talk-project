@@ -11,7 +11,8 @@
 | GitHub Repository | https://github.com/nguyenbaphat59-del/Let-s-Talk-project |
 | Website (Frontend) | https://let-s-talk-project-frontend.vercel.app |
 | Backend API | https://let-s-talk-backend-lk1u.onrender.com/api/v1/health |
-| Video Demo | https://youtu.be/CBGHQs0oH-E |
+| Video Demo (bản cuối) | https://drive.google.com/drive/folders/11YvU21EN8_oRqQinvQ7Ha7cANF2yjw5v?usp=sharing |
+| Video Prototype (bản cũ, giữ lại) | https://youtu.be/CBGHQs0oH-E |
 | Ngày nộp | 29/11/2026 (theo biên bản kickoff 26/11/2026; chờ giảng viên xác nhận) |
 
 ### Thành viên nhóm
