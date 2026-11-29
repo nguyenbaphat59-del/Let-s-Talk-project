@@ -367,7 +367,26 @@ Dữ liệu thay đổi theo lựa chọn của người dùng (chủ đề, Tru
 | About — Mobile | 100 → 100 | 1.5 s → 1.3 s | 100 | 100 | 100 |
 | How to Play — Mobile | 99 → 100 | 1.6 s → 1.3 s | 100 | 100 | 100 |
 
-Ba audit (unsized images, LCP discovery, render-blocking fonts) chuyển từ *failed* sang *passed*. FCP giảm khoảng 0.2–0.3 s trên mọi trang. LCP mobile của trang Home khoảng 7.9 s là số đo **trước** khi nén logo (phần tử LCP khi đó là `lets-talk-logo.png` dung lượng 1 MB). Logo đã chuyển sang WebP 800 px (123 KB) ở [PR #44](https://github.com/nguyenbaphat59-del/Let-s-Talk-project/pull/44); số đo Lighthouse sau thay đổi này sẽ được cập nhật ở M4-3 (#64). Báo cáo HTML đầy đủ ở [`docs/optimization/lighthouse/reports/`](docs/optimization/lighthouse/reports/), phân tích ở [`docs/optimization/lighthouse/README.md`](docs/optimization/lighthouse/README.md) §10. Bằng chứng sau tối ưu là các báo cáo Lighthouse HTML đầy đủ (mở được bằng trình duyệt) trong thư mục trên.
+Ba audit (unsized images, LCP discovery, render-blocking fonts) chuyển từ *failed* sang *passed*. FCP giảm khoảng 0.2–0.3 s trên mọi trang. Số đo LCP mobile 7.9 s của trang Home (21/11/2026, `localhost`) là TRƯỚC khi nén logo, khi đó phần tử LCP là `lets-talk-logo.png` dung lượng 1 MB. Sau khi logo chuyển sang WebP 800 px (123 KB) ở [PR #44](https://github.com/nguyenbaphat59-del/Let-s-Talk-project/pull/44), đo lại trên bản production ngày 29/11/2026: LCP mobile của Home là **3.0 s** (bảng bên dưới). Hai số này khác môi trường (local và production) và khác ngày đo nên chỉ cho thấy xu hướng, không phải so sánh cùng điều kiện; điểm Performance mobile của Home vẫn là 71. Báo cáo HTML đầy đủ ở [`docs/optimization/lighthouse/reports/`](docs/optimization/lighthouse/reports/), phân tích ở [`docs/optimization/lighthouse/README.md`](docs/optimization/lighthouse/README.md) §10. Bằng chứng sau tối ưu là các báo cáo Lighthouse HTML đầy đủ (mở được bằng trình duyệt) trong thư mục trên.
+
+**Đo trên bản production ngày 29/11/2026** (Chrome DevTools Lighthouse 13.5.0, Chrome 158 trên Windows, cửa sổ ẩn danh, throttling mô phỏng mặc định, mỗi trang đo một lần; Gameplay và Game Complete đo với "Clear storage" bỏ chọn để giữ phiên chơi):
+
+| Trang | Thiết bị | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS | Speed Index | Báo cáo |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Home | Mobile | 71 | 100 | 100 | 100 | 2.7 s | 3.0 s | 590 ms | 0.02 | 5.4 s | [HTML](docs/optimization/lighthouse/reports/run-20261129/home-mobile.html) |
+| Home | Desktop | 99 | 100 | 100 | 100 | 0.6 s | 0.8 s | 50 ms | 0.007 | 1.2 s | [HTML](docs/optimization/lighthouse/reports/run-20261129/home-desktop.html) |
+| Gameplay | Mobile | 74 | 95 | 100 | 100 | 3.2 s | 3.2 s | 500 ms | 0 | 3.2 s | [HTML](docs/optimization/lighthouse/reports/run-20261129/gameplay-mobile.html) |
+| Gameplay | Desktop | 98 | 96 | 100 | 100 | 0.8 s | 0.8 s | 90 ms | 0.04 | 0.9 s | [HTML](docs/optimization/lighthouse/reports/run-20261129/gameplay-desktop.html) |
+| Game Complete | Mobile | 75 | 100 | 100 | 100 | 2.9 s | 3.0 s | 550 ms | 0 | 2.9 s | [HTML](docs/optimization/lighthouse/reports/run-20261129/complete-mobile.html) |
+| Game Complete | Desktop | 99 | 100 | 100 | 100 | 0.7 s | 0.7 s | 80 ms | 0.003 | 0.7 s | [HTML](docs/optimization/lighthouse/reports/run-20261129/complete-desktop.html) |
+
+**Hạn chế còn lại (ghi theo báo cáo Lighthouse, chưa xử lý):**
+
+- Mỗi trang chỉ đo một lần nên số có thể dao động giữa các lần chạy. Chưa đo About, How to Play (đo local ở lần trước) và Custom Deck (chưa có trên bản live).
+- Performance mobile chỉ 71–75: TBT 500–590 ms và thời gian Interactive 6.0–7.7 s kéo điểm xuống. Báo cáo ghi công việc luồng chính khoảng 8.0 s trên Home mobile (đã mô phỏng giảm tốc CPU); chưa điều tra nguyên nhân.
+- Mục "Improve image delivery" vẫn còn: ước tính tiết kiệm 116 KiB ở Home và 47 KiB ở Game Complete (ảnh mascot và logo header vẫn tải bản lớn, chưa dùng `srcset`).
+- Stylesheet `site.css` (và `gameplay.css` ở Gameplay) vẫn chặn render, ước tính 300–450 ms trên mobile.
+- Accessibility của Gameplay là 95 (mobile) và 96 (desktop), không phải 100: thanh tiến độ `span#progress-track` thiếu tên truy cập (audit `aria-progressbar-name`).
 
 ### (b) Error and user-behavior monitoring
 
